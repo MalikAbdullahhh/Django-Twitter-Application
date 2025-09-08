@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block title %}Confrim Deletion{% endblock %}
+
+{% block content %}
+
+<div class='mx-auto' style='width: 80rem; padding: 200px'>
+
+    <h1 style='padding-left: 100px'>Are you sure to delete your tweet?</h1>
+    
+    <form method="post"  class='mx-auto' style='width: 18rem;' >
+        {% csrf_token %}
+    <button class='btn btn-danger' style='width: 8rem;' type='submit'>Yes</button>
+    <a href="{% url 'tweet_list'%}" style='width: 8rem' class='btn btn-success'>No</a>
+</form>
+</div>
+
+{% endblock %}

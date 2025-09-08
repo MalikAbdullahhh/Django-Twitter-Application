@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Tweet bar{% endblock %}
+
+{% block content %}
+
+<a class='btn btn-primary m-3' href="{% url 'tweet_create' %}">Create new tweet</a>
+<div class="container row gap-5 mx-auto" >
+{% for t in tweet %}
+  <div class="card" style="width: 21rem;">
+  {% comment %} <img src="{{t.image.url}}" class="card-img-top" alt="help"> {% endcomment %}
+
+  {% if t.image %}
+      <img src="{{ t.image.url }}" class="card-img-top" alt="help">
+    {% else %}
+      <!-- Optional: Placeholder image -->
+      <img src="/static/images/pla.png" class="card-img-top" alt="No image">
+    {% endif %}
+
+  <div class="card-body">
+    <h5 class="card-title">{{t.user.username}}</h5>
+    <p class="card-text">{{t.text}}</p>
+    {% if t.user == user %}
+    <a href="{% url 'tweet_edit' t.id%}" class="btn btn-success">Edit</a>
+    <a href="{% url 'tweet_delete' t.id %}" class="btn btn-danger">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}
